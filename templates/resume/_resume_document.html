@@ -1,0 +1,78 @@
+<article class="resume-paper template-{{ resume.template or 'professional' }}">
+    <header class="resume-header">
+        <h1>{{ resume.full_name or 'Your Name' }}</h1>
+        <div class="resume-contact">
+            {% if resume.email %}<span>{{ resume.email }}</span>{% endif %}
+            {% if resume.phone %}<span>{{ resume.phone }}</span>{% endif %}
+            {% if resume.address %}<span>{{ resume.address }}</span>{% endif %}
+        </div>
+    </header>
+
+    {% if resume.career_objective %}
+        <section class="resume-section">
+            <h2>Career Objective</h2>
+            <p>{{ resume.career_objective|nl2br }}</p>
+        </section>
+    {% endif %}
+
+    {% if resume.skills %}
+        <section class="resume-section">
+            <h2>Skills</h2>
+            <div class="skill-list">
+                {% for item in resume.skills|items %}
+                    <span>{{ item }}</span>
+                {% endfor %}
+            </div>
+        </section>
+    {% endif %}
+
+    {% if resume.education %}
+        <section class="resume-section">
+            <h2>Education</h2>
+            <p>{{ resume.education|nl2br }}</p>
+        </section>
+    {% endif %}
+
+    {% if resume.experience %}
+        <section class="resume-section">
+            <h2>Experience</h2>
+            <p>{{ resume.experience|nl2br }}</p>
+        </section>
+    {% endif %}
+
+    {% if resume.projects %}
+        <section class="resume-section">
+            <h2>Projects</h2>
+            <p>{{ resume.projects|nl2br }}</p>
+        </section>
+    {% endif %}
+
+    {% if resume.certifications %}
+        <section class="resume-section">
+            <h2>Certifications</h2>
+            <ul>
+                {% for item in resume.certifications|items %}
+                    <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </section>
+    {% endif %}
+
+    {% if resume.languages %}
+        <section class="resume-section">
+            <h2>Languages</h2>
+            <ul>
+                {% for item in resume.languages|items %}
+                    <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </section>
+    {% endif %}
+
+    {% if resume.achievements %}
+        <section class="resume-section">
+            <h2>Achievements</h2>
+            <p>{{ resume.achievements|nl2br }}</p>
+        </section>
+    {% endif %}
+</article>

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Admin Login | AI Resume Builder{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+    <div class="container">
+        <div class="auth-card mx-auto">
+            <div class="mb-4">
+                <p class="eyebrow">Admin Panel</p>
+                <h1 class="h3 fw-bold mb-1">Admin Login</h1>
+                <p class="text-muted mb-0">Manage users, resumes, and project statistics.</p>
+            </div>
+            <form method="post">
+                <div class="mb-3">
+                    <label class="form-label" for="email">Admin Email</label>
+                    <input class="form-control" type="email" id="email" name="email" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="password">Password</label>
+                    <input class="form-control" type="password" id="password" name="password" required>
+                </div>
+                <button class="btn btn-brand w-100 d-inline-flex align-items-center justify-content-center gap-2" type="submit">
+                    <i data-lucide="shield-check"></i> Login as Admin
+                </button>
+            </form>
+            <p class="small text-muted mt-3 mb-0">
+                Default after setup: admin@resumeai.local / admin123
+            </p>
+        </div>
+    </div>
+</section>
+{% endblock %}

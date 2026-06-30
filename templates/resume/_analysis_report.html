@@ -1,0 +1,126 @@
+<div class="analysis-panel">
+    <div class="row g-3 mb-3">
+        <div class="col-sm-4">
+            <div class="report-metric">
+                <span>Resume Score</span>
+                <strong>{{ analysis.total_score }}/100</strong>
+            </div>
+        </div>
+        <div class="col-sm-4">
+            <div class="report-metric accent-green">
+                <span>ATS Score</span>
+                <strong>{{ analysis.ats_score }}/100</strong>
+            </div>
+        </div>
+        <div class="col-sm-4">
+            <div class="report-metric accent-orange">
+                <span>Quality</span>
+                <strong>{{ analysis.quality }}</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="report-block">
+        <h3>Section Wise Score</h3>
+        {% for key, score in analysis.section_scores.items() %}
+            {% set max_score = analysis.section_weights[key] %}
+            {% set percent = (score / max_score * 100)|round(0, 'floor') %}
+            <div class="section-score">
+                <div class="d-flex justify-content-between small">
+                    <span>{{ key.replace('_', ' ')|title }}</span>
+                    <strong>{{ score }}/{{ max_score }}</strong>
+                </div>
+                <div class="progress" role="progressbar" aria-label="{{ key }} score" aria-valuenow="{{ percent }}" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar" style="width: {{ percent }}%"></div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="row g-3">
+        <div class="col-lg-6">
+            <div class="report-block">
+                <h3>Missing Sections</h3>
+                {% if analysis.missing_sections %}
+                    <div class="tag-list">
+                        {% for section in analysis.missing_sections %}
+                            <span>{{ section }}</span>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-success mb-0">All important sections are present.</p>
+                {% endif %}
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="report-block">
+                <h3>Keyword Analysis</h3>
+                <p class="small text-muted mb-2">Density: {{ analysis.keyword_analysis.keyword_density }}%</p>
+                {% if analysis.keyword_analysis.detected_keywords %}
+                    <div class="tag-list">
+                        {% for keyword in analysis.keyword_analysis.detected_keywords %}
+                            <span>{{ keyword }}</span>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted mb-0">No major resume keywords found.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mt-1">
+        <div class="col-lg-6">
+            <div class="report-block">
+                <h3>Strengths</h3>
+                {% if analysis.strengths %}
+                    <ul class="clean-list">
+                        {% for strength in analysis.strengths %}
+                            <li>{{ strength }}</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="text-muted mb-0">Add more complete content to build stronger sections.</p>
+                {% endif %}
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="report-block">
+                <h3>Weaknesses</h3>
+                {% if analysis.weaknesses %}
+                    <ul class="clean-list">
+                        {% for weakness in analysis.weaknesses %}
+                            <li>{{ weakness }}</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="text-success mb-0">No major weaknesses detected.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="report-block mt-3">
+        <h3>Improvement Suggestions</h3>
+        {% if analysis.suggestions %}
+            <ul class="clean-list">
+                {% for suggestion in analysis.suggestions %}
+                    <li>{{ suggestion }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="text-success mb-0">Resume is well structured. Keep content updated for each job role.</p>
+        {% endif %}
+    </div>
+
+    {% if analysis.keyword_analysis.missing_recommended_keywords %}
+        <div class="report-block mt-3">
+            <h3>Recommended Keywords to Consider</h3>
+            <div class="tag-list warning">
+                {% for keyword in analysis.keyword_analysis.missing_recommended_keywords %}
+                    <span>{{ keyword }}</span>
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+</div>

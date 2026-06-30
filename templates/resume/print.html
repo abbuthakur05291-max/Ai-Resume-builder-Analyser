@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Print Resume</title>
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<body class="print-body">
+    <button class="print-button" type="button" onclick="window.print()">Print</button>
+    {% include "resume/_resume_document.html" %}
+</body>
+</html>

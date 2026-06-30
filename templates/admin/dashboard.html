@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard | AI Resume Builder{% endblock %}
+
+{% block content %}
+<section class="container py-4">
+    <div class="mb-4">
+        <p class="eyebrow">Admin Panel</p>
+        <h1 class="h2 fw-bold mb-1">Dashboard Statistics</h1>
+        <p class="text-muted mb-0">Monitor users, resumes, templates, and recent activity.</p>
+    </div>
+    {% include "admin/_admin_nav.html" %}
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="stat-card">
+                <span>Total Users</span>
+                <strong>{{ total_users }}</strong>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card accent-green">
+                <span>Total Resumes</span>
+                <strong>{{ total_resumes }}</strong>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card accent-orange">
+                <span>Admins</span>
+                <strong>{{ admin_count }}</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="data-panel">
+                <h2>Recent Users</h2>
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead><tr><th>Name</th><th>Email</th><th>Role</th></tr></thead>
+                        <tbody>
+                            {% for user in latest_users %}
+                                <tr>
+                                    <td>{{ user.full_name }}</td>
+                                    <td>{{ user.email }}</td>
+                                    <td>{{ 'Admin' if user.is_admin else 'User' }}</td>
+                                </tr>
+                            {% else %}
+                                <tr><td colspan="3" class="text-muted">No users found.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="data-panel">
+                <h2>Recent Resumes</h2>
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead><tr><th>Name</th><th>User</th><th>Template</th></tr></thead>
+                        <tbody>
+                            {% for resume in latest_resumes %}
+                                <tr>
+                                    <td>{{ resume.full_name }}</td>
+                                    <td>{{ resume.user.full_name }}</td>
+                                    <td>{{ resume.template|title }}</td>
+                                </tr>
+                            {% else %}
+                                <tr><td colspan="3" class="text-muted">No resumes found.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="data-panel mt-4">
+        <h2>Template Usage</h2>
+        <div class="tag-list">
+            {% for template, count in template_stats %}
+                <span>{{ template|title }}: {{ count }}</span>
+            {% else %}
+                <span>No template data yet</span>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
